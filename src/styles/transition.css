@@ -1,0 +1,60 @@
+/* Page transition with Swup. The header and side rails stay put (their content swaps in
+   place unless the rail changes, see rail-enter.ts); the center column and chapter TOC
+   fade, and the center rises slightly while entering. Leaving is quick, entering is slower. */
+html.is-changing .transition-swup-fade,
+html.is-changing .transition-swup-rail {
+    transition:
+        opacity 0.4s var(--ease-standard),
+        translate 0.5s var(--ease-standard);
+}
+
+html.is-leaving .transition-swup-fade,
+html.is-leaving .transition-swup-rail {
+    transition-duration: 0.22s;
+}
+
+html.is-animating .transition-swup-fade,
+html.is-animating .transition-swup-rail {
+    opacity: 0;
+}
+
+html.is-rendering.is-animating .transition-swup-fade {
+    translate: 0 12px;
+}
+
+/* The chapter TOC enters slightly after the center (keep in sync with --delay-rail-right in shell.css). */
+html.is-rendering .transition-swup-rail {
+    transition-delay: 0.07s;
+}
+
+/* The list right rail fades only while it is stacked under the center column, where its position
+   depends on the content height. As a side column it stays put. */
+@media (max-width: 1439.98px) {
+    html.is-changing .transition-swup-stacked {
+        transition: opacity 0.4s var(--ease-standard);
+    }
+    html.is-leaving .transition-swup-stacked {
+        transition-duration: 0.22s;
+    }
+    html.is-animating .transition-swup-stacked {
+        opacity: 0;
+    }
+    html.is-rendering .transition-swup-stacked {
+        transition-delay: 0.07s;
+    }
+}
+
+/* Mobile-only page parts above the content (author row, category bar): they fade with the
+   page, opacity only, so the height they add or remove changes while everything below the
+   header is invisible and the content never visibly jumps. Desktop rails stay put. */
+@media (max-width: 1023.98px) {
+    html.is-changing .transition-swup-mobile {
+        transition: opacity 0.4s var(--ease-standard);
+    }
+    html.is-leaving .transition-swup-mobile {
+        transition-duration: 0.22s;
+    }
+    html.is-animating .transition-swup-mobile {
+        opacity: 0;
+    }
+}
