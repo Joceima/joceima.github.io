@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   title: 'Chapter',
   description: 'A three-column Astro theme for long-form technical posts and series.',
   author: 'Your Name',
-  url: 'https://example.com',
+  url: 'https://joceima.github.io',
   /**
    * IANA time zone for post dates, e.g. 'America/New_York' or 'Asia/Taipei'. Leave undefined to use
    * the build machine's time zone. Set it if your local and deploy machines differ, so dates do not
